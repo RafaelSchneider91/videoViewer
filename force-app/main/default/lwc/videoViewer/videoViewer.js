@@ -189,6 +189,8 @@ export default class VideoViewer extends LightningElement {
     }
   }
 
+
+
   // Event handler for Next button click
   handleNextClick() {
     if (this.currentVideoCount < this.totalVideos - 1) {

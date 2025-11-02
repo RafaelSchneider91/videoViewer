@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
-   <apiVersion>48.0</apiVersion>
+   <apiVersion>65.0</apiVersion>
    <masterLabel>Video Viewer</masterLabel>
    <description>View videos attached to record detail pages, chatter or file detail pages.</description>
    <isExposed>true</isExposed>
@@ -100,6 +100,13 @@
             default="There was an error playing the video."
             label="Error Message"
             description="The error message to be dispalyed to the users when there is an error playing the video."
+         />
+         <property
+            name="objectApiName"
+            type="String"
+            label="Object API Name"
+            default="ContentDocument"
+            description="Enter the API name of the object (e.g., ContentDocument, Account, etc.)"
          />
          <supportedFormFactors>
             <supportedFormFactor type="Large" />

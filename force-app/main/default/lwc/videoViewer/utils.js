@@ -1,22 +1,29 @@
-/*
- * Copyright (c) 2020, salesforce.com, inc.
- * All rights reserved.
- * SPDX-License-Identifier: BSD-3-Clause
- * For full license text, see the LICENSE file in the repo root or https://opensource.org/licenses/BSD-3-Clause
- */
-
 /**
  * Util methods
+ * Atualizado para o domínio moderno *.file.force.com
  */
-const CUSTOM_PART = "--c";
-const DOWNLOAD_PART =
-  ".documentforce.com/sfc/servlet.shepherd/document/download/";
 
-// Returns either an empty string or the org's base video download url
+const DOWNLOAD_PATH = "/sfc/servlet.shepherd/document/download/";
+
+/**
+ * Retorna a URL base correta para download de vídeos, 
+ * compatível com produção e sandbox.
+ */
 export function getBaseVideoUrl(baseUrl) {
-  if (baseUrl) {
-    const domain = baseUrl.split(".")[0];
-    return `${domain}${CUSTOM_PART}${DOWNLOAD_PART}`;
+  if (!baseUrl) {
+    return "";
   }
-  return "";
+
+  // Exemplo: baseUrl = https://stara--revprogram.sandbox.lightning.force.com
+  let domain = baseUrl;
+
+  // Troca o domínio lightning.force.com por file.force.com
+  if (domain.includes(".lightning.force.com")) {
+    domain = domain.replace(".lightning.force.com", ".file.force.com");
+  } else if (domain.includes(".visual.force.com")) {
+    domain = domain.replace(".visual.force.com", ".file.force.com");
+  }
+
+  // Retorna a base final para uso no componente
+  return `${domain}${DOWNLOAD_PATH}`;
 }
